@@ -116,12 +116,19 @@ def _to_their_m3(gas):
 
 
 def generic_well(d, x, f, gas):
-    """Their generic well: r_w = d/2 (m), skin from inputs.csv (1), D from eq. 5 at p_res, no BHP limits."""
+    """Their generic well: r_w = d/2 (m), skin from inputs.csv (1), no BHP limits.
+
+    D is calculated for methane at p_res (their eq. 5) and stored as D_ref.
+    well.non_darcy_D() then scales it to hydrogen when gas == "Hydrogen",
+    as for the real Rough wells. Calculating D for hydrogen here as well
+    would apply the hydrogen correction twice.
+    """
+    ref = "Methane"
     k_md, h_ft, rw_ft = f.k / 9.869233e-16, f.h / 0.3048, d / 2 / 0.3048
-    mu_cp = props.mu(x["reservoir_pressure_initial"], f.T, gas) * 1e3
+    mu_cp = props.mu(x["reservoir_pressure_initial"], f.T, ref) * 1e3
     beta = 1.88e10 * k_md**-1.47 * x["porosity"] ** -0.53
-    D_field = 2.715e-12 * beta * k_md * wl.MOLAR_MASS[gas] * 1e3 * 14.5038 / (h_ft * mu_cp * rw_ft * 491.67)
-    return wl.Well(name="generic", rw=d / 2, skin=x["skin"], D_ref=D_field * 86400 * _to_their_m3(gas) / 28316.85,
+    D_field = 2.715e-12 * beta * k_md * wl.MOLAR_MASS[ref] * 1e3 * 14.5038 / (h_ft * mu_cp * rw_ft * 491.67)
+    return wl.Well(name="generic", rw=d / 2, skin=x["skin"], D_ref=D_field * 86400 * _to_their_m3(ref) / 28316.85,
                    p_bhp_max=1e9, p_bhp_min=1e5)
 
 
