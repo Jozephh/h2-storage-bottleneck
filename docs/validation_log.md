@@ -43,12 +43,21 @@ IDs follow the validation ladder in `nodal_model_design.md` (V1–V6).
 | V2.3 | 2026-11-11 | cb53c93 | Average temperature and Z method (eq. 12) against RK4 integration, WHP 150 bar, both gases, 7 in and 2 in | RK4 with local properties, 60 segments (converged: 10 vs 60 segments < 0.1 mbar) | 7 in: H2 ≤ 0.46 %, CH4 ≤ 2.31 % of gas column (≤ 0.69 bar); 2 in: H2 ≤ 0.60 %, CH4 up to 4.61 % (1.37 bar, injection 0.2 million Sm³/d) | 4 % of gas column at 7 in (base case) | Pass | Also enforced by `test_average_method_against_rk4`. Average method slightly underestimates the CH4 column (−0.53 bar static). Larger CH4 error in 2 in injection is expected: friction nearly cancels the column, so small errors in each term are amplified |
 | V2.4 | 2026-11-11 | cb53c93 | Scafidi et al. (2023) Table 4 field cases with their code corrected (CH4, 8 in) | Reported actual CGR: Grijpskerk 88.5 % (Juez-Larré et al., 2016); Hatfield Moors 66.7 % (Chaudry et al., 2008) | Grijpskerk (1 well): 88.6 % as published → 87.9 % corrected. Hatfield Moors (2 wells): 68.0 % → 48.5 % | — | Consistent | Grijpskerk agreement survives correction; Hatfield Moors agreement does not, suggesting compensating differences in the published code. Their model only; not this model |
 
-## V3–V6: To come
+## V3: Pipeline model
+
+| ID | Date | Commit | Check | Reference value (source) | Obtained | Tolerance | Result | Notes |
+|---|---|---|---|---|---|---|---|---|
+| V3.1 | 2026-12-22 | d056876 | General flow equation against a worked example | 366.9 MMSCFD (Menon, n.d., Example 7; the printed 381 is an arithmetic slip) | 366.9 MMSCFD | ±0.3 % | Pass | `test_menon_example_7`. Uses Menon's Z = 0.85 and f = 0.02, so it checks the equation, not the properties |
+| V3.2 | 2026-12-22 | d056876 | Swamee–Jain friction factor against Colebrook–White, Re 10⁴–10⁸, ε/D 10⁻⁶–10⁻³ | Colebrook–White, iterated | Largest difference 1.1 % | ±2 % | Pass | `test_swamee_jain_matches_colebrook`. Supports decision A19 |
+| V3.3 | 2026-12-22 | d056876 | Code against an independent hand calculation: PL150 with inlet at MAOP; CH₄ 44.8, H₂ 21.1 and 28.1 million Sm³/d; roughness 18 and 46 µm | B41OD Topic 8 method: Haaland friction (log₁₀; the notes print ln), incompressible Δp at the average pressure, one correction | ±2 % | Largest difference 1.2 % | Pass | `test_hand_calculation_topic8`; notebook 05 §1. Record the largest difference |
+| V3.4 | 2026-12-22 | | H₂ against CH₄ energy capacity (HHV), same end pressures | 80–90 % (Fleer et al., 2025); about 88 % (Khan et al., 2021) | | Consistent: 0.785 (120→90 bar); 0.762–0.768 with inlet at MAOP | Pending | Notebook 05 §3; record the ratio for 120 to 90 bar. About 0.78 expected. The literature values are for long transmission lines at other pressures, so expect Consistent rather than Pass |
+
+## V4–V8: To come
 
 | ID | Check | Reference value (source) | Result |
 |---|---|---|---|
-| — | Pipeline against a worked example | Menon (2005), general flow equation example | Pending |
-| — | Compressor single stage against ideal-gas polytropic formula | Hand calculation | Pending |
-| V3 | Field CH4 rates | 44.8 million Sm³/d withdrawal; about 15 average injection (Centrica, 2006) | Pending |
-| V4 | H2 with surface constraints off, against Heinemann et al. (2025) | 7.5 TWh (29 wells); 6.8 TWh (20 wells) | Pending (static tank: V1.11) |
-| V6 | Compression energy against fuel and CO2 data | Centrica Storage (2015) | Pending |
+| V4 | Compressor single stage against ideal-gas polytropic formula | Hand calculation | Pending |
+| V5 | Field CH4 rates (calibration) | 44.8 million Sm³/d withdrawal; about 15 average injection (Centrica, 2006) | Pending |
+| V6 | H2 with surface constraints off, against Heinemann et al. (2025) | 7.5 TWh (29 wells); 6.8 TWh (20 wells) | Pending (static tank: V1.11) |
+| V7 | H2 with surface constraints on: headline result | — | Pending |
+| V8 | Compression energy against fuel and CO2 data | Centrica Storage (2015) | Pending |
