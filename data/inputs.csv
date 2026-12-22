@@ -12,7 +12,10 @@ skin,s,1,0,5,-,Scafidi et al. Table 2 (assumed),2023,
 drainage_radius,r_e,1500,,,m,Scafidi et al. Table 2 (assumed),2023,
 pipeline_length,L_p,29,,,km,Centrica 2006 facilities slide,2006,
 pipeline_diameter,D_p,36,,,in,Centrica 2006; Centrica 2026 p.8,2006,nominal - wall thickness gap
-pipe_roughness,eps,,,,m,DATA GAP,,
+pipe_roughness,eps,1.8e-05,5e-06,4.6e-05,m,ASSUMED: base 18 um; range 5 um (internally coated) to 46 um (bare commercial steel),,data gap for PL150
+pipeline_wall_thickness,t_p,0.75,0.625,1.0,in,ASSUMED,,data gap: PL150 wall thickness unpublished; sets inner diameter
+pipeline_temperature,T_p,10,5,15,degC,ASSUMED: North Sea seabed temperature,,isothermal pipeline (A18)
+pipeline_maop,p_maop,138.9,138.9,154.1,bar,IGEM/TD/1 Supp. 2 137.9 barg (Cosham et al. 2022); high = ASME B31.12-2014 PL-3.21 2220 psig,2022,absolute pressure; hydrogen service of a converted line (A20)
 easington_pressure,p_grid,,,,bar,DATA GAP,,
 max_injection_bhp,p_bhp_max,250,,,bar,Heinemann et al. p.50 (reservoir ~250 bar),2025,check fracture limit
 compressor_discharge_limit,p_dis_max,200,,,bar,van Gessel et al. p.46 (oil-free recip.),2025,

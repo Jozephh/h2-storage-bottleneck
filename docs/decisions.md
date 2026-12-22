@@ -12,6 +12,7 @@ Format: **ID – decision** – reason (alternative considered). Date added.
 - **D2 – CoolProp reference equations of state** – same as Scafidi et al. (2023). 2026-10-22
 - **D3 – Per-well data from Heinemann et al. (2025) Table 1** – wellbore diameter, skin, D-factor and BHP limits for the 29 wells modelled there. Diameters are wellbore, not tubing (tubing size remains a data gap). 2026-10-29
 - **D4 – Tubing base case 7 in, range 2–8 in** – Rough's tubing size is unpublished (data gap); 7 in is the tubing at Hatfield Moors and Grijpskerk cited by Scafidi et al. (2023); the 2, 4, 6 and 8 in sizes they tested form the sensitivity. Roughness 0.0006 in (Scafidi et al., 2023). 2026-11-11
+- **D5 – PL150 data gaps filled with assumed ranges** – wall thickness 0.75 in (0.625–1.0), roughness 18 µm (5 µm coated to 46 µm bare steel), seabed temperature 10 °C (5–15); only the length (29 km) and outside diameter (36 in) are published (Centrica, 2006). Tested in the low/high runs. 2026-12-22
 
 ## Assumptions
 - **A1 – Pure gases, no H2/CH4 mixing** – as Scafidi et al. (2023); limitation for discussion. 2026-10-22
@@ -28,6 +29,10 @@ Format: **ID – decision** – reason (alternative considered). Date added.
 - **A15 – One tubing string, the same in every well, vertical (MD = TVD = 9000 ft)** – completions unpublished; as Scafidi et al. (2023). 2026-11-11
 - **A16 – Kinetic-energy (acceleration) term neglected in the tubing** – as Scafidi et al. (2023) and Lee and Wattenbarger (1996). 2026-11-11
 - **A17 – Tubing solved with the average temperature and Z method as printed by Scafidi et al. (2023), not their supplementary code** – the code departs from the printed equations in four places (validation/scafidi2023.py); RK4 integration used as the reference (V2.3). 2026-11-11
+- **A18 – Pipeline steady, isothermal at seabed temperature and horizontal**; riser height and kinetic energy neglected – general flow equation in SI with real-gas Z R T at Menon's average pressure (Menon, n.d., eqs. 2.8 and 2.25) (alternative: Weymouth or Panhandle, rejected as fitted to natural gas). The riser's gas column is small for methane and negligible for hydrogen; check against the water depth before results are frozen. 2026-12-22
+- **A19 – Pipeline friction from Swamee and Jain (1976)** – explicit form of Colebrook-White, within 2 % over Re 10⁴–10⁸ and ε/D 10⁻⁶–10⁻³ (test_swamee_jain_matches_colebrook). 2026-12-22
+- **A20 – Hydrogen MAOP of the converted PL150**: 137.9 barg base, 2,220 psig high – IGEM/TD/1 Supplement 2 (Cosham et al., 2022); ASME B31.12-2014 para. PL-3.21 (Option A required for a converted line). Applied by network.py as constraint K3. The natural-gas rating is unpublished, so the 54–69 % scaling (pipeline.hydrogen_maop) is kept for discussion only. 2026-12-22
+- **A21 – Erosional velocity (API RP 14E, C = 100)** reported as a warning only – empirical and unvalidated for hydrogen (constraint K4). 2026-12-22
 
 ## Corrections
 - **X1 – inputs.py rejects unknown units** – unconverted HHV gave zero energy values. 2026-10-22
